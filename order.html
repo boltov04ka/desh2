@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DESH BUILD — Заказать постройку</title>
+  <meta name="application-name" content="DESH BUILD">
+  <meta name="description" content="Заказать авторскую постройку в Rust у DESH BUILD. Напиши в Discord пользователю deshrust.">
+  <meta property="og:site_name" content="DESH BUILD">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" type="image/png" href="desh-favicon.png">
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; --bg:#101010; --fg:#f3f0f7; --muted:#aaa1bb; --purple:#a34cff; --line:rgba(255,255,255,.1); }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% 40%,rgba(91,45,133,.16),transparent 46%),var(--bg); color:var(--fg); font-family:Arial,Helvetica,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin:0 auto; }
+    header { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:900; letter-spacing:.1em; }
+    .brand img { width:30px; height:30px; border:1px solid rgba(255,255,255,.18); border-radius:50%; object-fit:cover; }
+    .brand span { color:var(--purple); }
+    .back { color:#c8bdd8; font-size:13px; transition:color .2s; }
+    .back:hover { color:#fff; }
+    main { min-height:calc(100vh - 140px); display:grid; place-items:center; padding:48px 0 70px; }
+    .panel { width:min(100%,720px); }
+    .eyebrow { margin:0 0 14px; color:#b785ff; font-size:11px; font-weight:800; letter-spacing:.2em; }
+    h1 { margin:0; font-size:clamp(38px,6vw,68px); font-weight:900; letter-spacing:-.055em; line-height:1; }
+    .intro { max-width:540px; margin:16px 0 28px; color:#b7afc5; font-size:15px; line-height:1.75; }
+    .discord-card { overflow:hidden; border:1px solid rgba(163,76,255,.35); border-radius:18px; background:#17131d; box-shadow:0 20px 70px #0007; }
+    .banner { height:154px; position:relative; background:radial-gradient(ellipse at 76% 15%,rgba(164,92,255,.65),transparent 32%),linear-gradient(115deg,#30114f,#110e17 58%,#39205a); }
+    .banner::after { content:"DESH"; position:absolute; right:26px; bottom:8px; color:rgba(255,255,255,.12); font-size:clamp(46px,9vw,90px); font-weight:900; font-style:italic; letter-spacing:-.08em; }
+    .profile { position:relative; padding:0 24px 24px; }
+    .avatar { width:90px; height:90px; margin-top:-44px; position:relative; z-index:1; overflow:hidden; border:5px solid #17131d; border-radius:50%; background:linear-gradient(145deg,#ae61ff,#43206d); box-shadow:0 8px 24px #0008; }
+    .avatar img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 35%; }
+    .online { position:absolute; width:18px; height:18px; right:2px; bottom:3px; border:3px solid #17131d; border-radius:50%; background:#45d483; }
+    .role { position:absolute; right:22px; top:18px; padding:8px 12px; border:1px solid rgba(255,255,255,.12); border-radius:999px; background:rgba(255,255,255,.06); color:#d3c6e2; font-size:11px; font-weight:700; }
+    .profile h2 { margin:12px 0 4px; font-size:23px; }
+    .handle { color:#c1b4d0; font-size:14px; }
+    .bio { margin:14px 0 0; color:#ded7e6; font-size:13px; font-weight:700; letter-spacing:.04em; }
+    .contact { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+    .contact p { margin:0; color:#b7afc5; font-size:13px; line-height:1.6; }
+    .copy { flex:0 0 auto; padding:12px 16px; border:0; border-radius:9px; background:linear-gradient(110deg,#a34cff,#6510d6); color:#fff; font:700 13px Arial,Helvetica,sans-serif; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .copy:hover { transform:translateY(-2px); box-shadow:0 0 22px #8128d84a; }
+    footer { padding:20px 0 28px; border-top:1px solid var(--line); color:#77727e; font-size:11px; }
+    @media(max-width:600px) {
+      .wrap { width:calc(100% - 36px); }
+      header { height:66px; }
+      .banner { height:122px; }
+      .profile { padding:0 18px 20px; }
+      .contact { align-items:flex-start; flex-direction:column; }
+      .copy { width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="desh-favicon.png" alt="">DESH BUILD<span>.</span></a>
+    <a class="back" href="index.html">← На главную</a>
+  </header>
+  <main class="wrap">
+    <section class="panel">
+      <p class="eyebrow">ЗАКАЗ ПОСТРОЙКИ</p>
+      <h1>Давай обсудим<br>твою идею.</h1>
+      <p class="intro">Чтобы заказать постройку, напиши мне в личные сообщения Discord. Расскажи, что хочешь построить, и мы обсудим детали.</p>
+      <div class="discord-card">
+        <div class="banner"></div>
+        <div class="profile">
+          <div class="avatar"><img src="desh-avatar.png" alt="Аватар DESH"></div>
+          <span class="role">YOUTUBE DESH</span>
+          <h2>DESH</h2>
+          <div class="handle">deshrust</div>
+          <p class="bio">THE BEST BUILDER</p>
+          <div class="contact">
+            <p>Найди <strong>deshrust</strong> в Discord<br>и напиши мне в личные сообщения.</p>
+            <button class="copy" type="button" id="copy">Скопировать ник</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">DESH · Авторские постройки в Rust</footer>
+  <script>
+    const button = document.querySelector('#copy');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('deshrust');
+        button.textContent = 'Ник скопирован';
+      } catch {
+        const input = document.createElement('textarea');
+        input.value = 'deshrust'; input.style.position = 'fixed'; input.style.opacity = '0';
+        document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove();
+        button.textContent = 'Ник скопирован';
+      }
+      setTimeout(() => button.textContent = 'Скопировать ник', 1800);
+    });
+  </script>
+</body>
+</html>
+

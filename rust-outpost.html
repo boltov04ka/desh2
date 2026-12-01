@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DESH BUILD — IRONWILD: соло/дуо ферма</title>
+  <meta name="application-name" content="DESH BUILD">
+  <meta name="description" content="IRONWILD — соло/дуо ферма в Rust. Стоимость строительства, этапы и полный гайд от DESH BUILD.">
+  <meta property="og:site_name" content="DESH BUILD">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" type="image/png" href="desh-favicon.png">
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; --bg:#101010; --fg:#f3f0f7; --muted:#aaa1bb; --purple:#a34cff; --line:rgba(255,255,255,.1); }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 80% 5%,rgba(91,45,133,.13),transparent 36%),var(--bg); color:var(--fg); font-family:Arial,Helvetica,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin:0 auto; }
+    header { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:900; letter-spacing:.1em; }
+    .brand img { width:30px; height:30px; border:1px solid rgba(255,255,255,.18); border-radius:50%; object-fit:cover; }
+    .brand span { color:var(--purple); }
+    .back { color:#c8bdd8; font-size:13px; transition:color .2s; }
+    .back:hover { color:#fff; }
+    main { padding:48px 0 84px; }
+    .eyebrow { margin:0 0 12px; color:#b785ff; font-size:11px; font-weight:800; letter-spacing:.2em; }
+    h1 { margin:0; font-size:clamp(42px,7vw,78px); line-height:.96; font-weight:900; letter-spacing:-.055em; }
+    .subhead { margin:10px 0 0; color:#c8bdd8; font-size:clamp(17px,2.5vw,24px); font-weight:700; }
+    .warning { margin:34px 0 60px; padding:22px 26px; border-left:3px solid #e3a73e; background:linear-gradient(90deg,rgba(227,167,62,.09),rgba(227,167,62,.015)); }
+    .warning h2 { margin:0 0 8px; color:#f1bd61; font-size:13px; letter-spacing:.12em; }
+    .warning p { margin:0; max-width:1000px; color:#ded8e6; font-size:14px; line-height:1.75; }
+    .section { margin-top:58px; }
+    .section-title { display:flex; align-items:baseline; gap:12px; margin:0 0 22px; font-size:clamp(22px,3vw,30px); font-weight:900; letter-spacing:-.02em; }
+    .section-title span { color:#aaa1bb; font-size:14px; font-weight:600; letter-spacing:0; }
+    .cost-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .cost-item { min-height:76px; display:flex; align-items:center; gap:13px; padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.025); }
+    .cost-item img { width:32px; height:32px; flex:0 0 32px; object-fit:contain; }
+    .cost-item span { display:block; margin-bottom:3px; color:#aaa1bb; font-size:11px; }
+    .cost-item strong { font-size:18px; font-weight:800; }
+    .steps { display:grid; gap:30px; }
+    .step { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); gap:26px; align-items:start; padding-top:18px; border-top:1px solid var(--line); }
+    .step-copy h3 { margin:0; font-size:20px; font-weight:900; }
+    .step-copy h3 span { display:block; margin-top:5px; color:#b785ff; font-size:12px; letter-spacing:.16em; }
+    .step-copy p { margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.7; }
+    .step img { display:block; width:100%; height:auto; border:1px solid rgba(163,76,255,.22); border-radius:13px; }
+    .guide { margin-top:68px; padding:28px 30px; display:flex; align-items:center; justify-content:space-between; gap:24px; border:1px solid rgba(163,76,255,.4); border-radius:15px; background:linear-gradient(115deg,rgba(119,51,184,.18),rgba(255,255,255,.02)); }
+    .guide p { margin:0 0 5px; color:#b785ff; font-size:11px; font-weight:800; letter-spacing:.18em; }
+    .guide h2 { margin:0; font-size:clamp(18px,3vw,25px); }
+    .guide-link { flex:0 0 auto; display:inline-flex; align-items:center; gap:11px; padding:14px 19px; border-radius:10px; background:linear-gradient(110deg,#a34cff,#6510d6); font-size:14px; font-weight:800; transition:transform .2s,box-shadow .2s; }
+    .guide-link:hover { transform:translateY(-2px); box-shadow:0 0 24px #8128d84a; }
+    footer { padding:20px 0 28px; border-top:1px solid var(--line); color:#77727e; font-size:11px; }
+    @media(max-width:760px) {
+      .wrap { width:min(100% - 36px,560px); }
+      header { height:66px; }
+      main { padding-top:36px; }
+      .warning { margin:26px 0 46px; padding:18px; }
+      .cost-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .cost-item { padding:10px; gap:9px; }
+      .cost-item img { width:28px; height:28px; flex-basis:28px; }
+      .cost-item strong { font-size:16px; }
+      .step { grid-template-columns:1fr; gap:14px; }
+      .guide { align-items:flex-start; flex-direction:column; padding:22px; }
+      .guide-link { width:100%; justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="desh-favicon.png" alt="">DESH BUILD<span>.</span></a>
+    <a class="back" href="index.html#works">← Все работы</a>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="title">
+      <p class="eyebrow">ПОСТРОЙКА В RUST · 01</p>
+      <h1 id="title">IRONWILD</h1>
+      <p class="subhead">Соло/дуо ферма</p>
+    </section>
+
+    <aside class="warning">
+      <h2>ПРЕДУПРЕЖДЕНИЕ!</h2>
+      <p>Ферма в первую очередь предназначена для выращивания и клонирования генов, а также для продажи чаёв и генов. Ценный лут здесь лучше не хранить. При желании ферму можно использовать для хранения любых предметов.</p>
+    </aside>
+
+    <section class="section" aria-labelledby="cost-title">
+      <h2 class="section-title" id="cost-title">BUILD COST <span>(СТОИМОСТЬ СТРОИТЕЛЬСТВА)</span></h2>
+      <div class="cost-grid">
+        <div class="cost-item"><img src="resource-wood.png" alt=""><div><span>Дерево</span><strong>29.1к</strong></div></div>
+        <div class="cost-item"><img src="resource-stone.png" alt=""><div><span>Камень</span><strong>27.4к</strong></div></div>
+        <div class="cost-item"><img src="resource-metal.png" alt=""><div><span>Металл</span><strong>14.7к</strong></div></div>
+        <div class="cost-item"><img src="resource-hqm.png" alt=""><div><span>Металл высокого качества</span><strong>567</strong></div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <h2 class="section-title" id="steps-title">ЭТАПЫ ПОСТРОЙКИ</h2>
+      <div class="steps">
+        <article class="step">
+          <div class="step-copy"><h3>FOUNDATION <span>ФУНДАМЕНТ</span></h3><p>Основание и форма платформы для будущей фермы.</p></div>
+          <img src="ironwild-foundation.png" alt="Фундамент фермы IRONWILD в Rust">
+        </article>
+        <article class="step">
+          <div class="step-copy"><h3>LAYOUT <span>ПЛАНИРОВКА</span></h3><p>Размещение грядок, оборудования и рабочих зон внутри фермы.</p></div>
+          <img src="ironwild-layout.png" alt="Планировка фермы IRONWILD с грядками и оборудованием">
+        </article>
+        <article class="step">
+          <div class="step-copy"><h3>FINAL RESULT <span>ФИНАЛЬНЫЙ РЕЗУЛЬТАТ</span></h3><p>Готовая постройка с двумя ветряками и металлической базой.</p></div>
+          <img src="ironwild-final.png" alt="Готовая ферма IRONWILD в Rust">
+        </article>
+      </div>
+    </section>
+
+    <section class="guide">
+      <div><p>ПОШАГОВАЯ СБОРКА</p><h2>ПОЛНЫЙ ГАЙД НА ПОСТРОЙКУ</h2></div>
+      <a class="guide-link" href="https://www.youtube.com/@DeshRust">Смотреть на YouTube <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap">IRONWILD · Соло/дуо ферма в Rust</footer>
+</body>
+</html>
+
